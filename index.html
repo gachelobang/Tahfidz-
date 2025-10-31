@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Capaian Tahfidz MI Al Amin Sinongko</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .btn-primary { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
+        .btn-primary:hover { background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-blue-500 rounded-full flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">📖</span>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">MI Al Amin Sinongko</h1>
+                        <p class="text-sm text-gray-600">Sistem Capaian Tahfidz</p>
+                    </div>
+                </div>
+                <div id="userInfo" class="hidden">
+                    <span id="currentUser" class="text-gray-700 mr-4"></span>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                        Keluar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Panel -->
+    <div id="loginPanel" class="container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto bg-white rounded-xl card-shadow p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-2">Masuk Sistem</h2>
+                <p class="text-gray-600">Pilih panel yang sesuai dengan peran Anda</p>
+            </div>
+            
+            <div class="space-y-4">
+                <button onclick="showLogin('admin')" class="w-full btn-primary text-white py-3 px-6 rounded-lg font-semibold transition-all hover:transform hover:scale-105">
+                    🔐 Panel Admin
+                </button>
+                <button onclick="showLogin('guru')" class="w-full bg-green-500 hover:bg-green-600 text-white py-3 px-6 rounded-lg font-semibold transition-all hover:transform hover:scale-105">
+                    👨‍🏫 Panel Guru
+                </button>
+                <button onclick="showLogin('wali')" class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 px-6 rounded-lg font-semibold transition-all hover:transform hover:scale-105">
+                    👨‍👩‍👧‍👦 Panel Wali Murid
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Form -->
+    <div id="adminLoginForm" class="hidden container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto bg-white rounded-xl card-shadow p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Login Admin</h3>
+            <form onsubmit="adminLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
+                    <input type="text" id="adminUsername" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="adminPassword" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <button type="button" onclick="togglePassword('adminPassword')" class="absolute right-3 top-2 text-gray-500">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-primary text-white py-2 px-4 rounded-lg font-semibold">Masuk</button>
+                <button type="button" onclick="backToMain()" class="w-full mt-2 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg">Kembali</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guru Registration/Login -->
+    <div id="guruLoginForm" class="hidden container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto bg-white rounded-xl card-shadow p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Panel Guru</h3>
+            <div class="mb-4">
+                <button onclick="showGuruRegister()" class="w-full bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg mb-2">Buat Akun Baru</button>
+                <button onclick="showGuruLogin()" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg">Login</button>
+                <button type="button" onclick="backToMain()" class="w-full mt-2 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guru Registration Form -->
+    <div id="guruRegisterForm" class="hidden container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto bg-white rounded-xl card-shadow p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Daftar Guru</h3>
+            <form onsubmit="guruRegister(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Nama Lengkap</label>
+                    <input type="text" id="guruNama" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Kelas</label>
+                    <select id="guruKelas" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <option value="">Pilih Kelas</option>
+                        <option value="1A">1A</option><option value="1B">1B</option><option value="1C">1C</option><option value="1D">1D</option>
+                        <option value="2A">2A</option><option value="2B">2B</option><option value="2C">2C</option><option value="2D">2D</option>
+                        <option value="3A">3A</option><option value="3B">3B</option><option value="3C">3C</option><option value="3D">3D</option>
+                        <option value="4A">4A</option><option value="4B">4B</option><option value="4C">4C</option><option value="4D">4D</option>
+                        <option value="5A">5A</option><option value="5B">5B</option><option value="5C">5C</option><option value="5D">5D</option>
+                        <option value="6A">6A</option><option value="6B">6B</option><option value="6C">6C</option><option value="6D">6D</option>
+                    </select>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="guruPasswordReg" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <button type="button" onclick="togglePassword('guruPasswordReg')" class="absolute right-3 top-2 text-gray-500">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-semibold">Daftar</button>
+                <button type="button" onclick="backToGuruPanel()" class="w-full mt-2 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg">Kembali</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Guru Login Form -->
+    <div id="guruLoginFormActual" class="hidden container mx-auto px-6 py-12">
+        <div class="max-w-md mx-auto bg-white rounded-xl card-shadow p-8">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Login Guru</h3>
+            <form onsubmit="guruLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Nama</label>
+                    <input type="text" id="guruLoginNama" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="guruLoginPassword" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500" required>
+                        <button type="button" onclick="togglePassword('guruLoginPassword')" class="absolute right-3 top-2 text-gray-500">👁️</button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg font-semibold">Masuk</button>
+                <button type="button" onclick="backToGuruPanel()" class="w-full mt-2 bg-gray-500 hover:bg-gray-600 text-white py-2 px-4 rounded-lg">Kembali</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="hidden container mx-auto px-6 py-8">
+        <div class="bg-white rounded-xl card-shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Admin</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-2">Total Guru</h3>
+                    <p class="text-3xl font-bold text-blue-600" id="totalGuru">0</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-green-800 mb-2">Total Siswa</h3>
+                    <p class="text-3xl font-bold text-green-600" id="totalSiswa">0</p>
+                </div>
+                <div class="bg-purple-50 p-6 rounded-lg">
+                    <h3 class="text-lg font-semibold text-purple-800 mb-2">Total Kelompok</h3>
+                    <p class="text-3xl font-bold text-purple-600" id="totalKelompok">0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl card-shadow p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Kelola Data</h3>
+            <div class="space-y-4">
+                <button onclick="showGuruManagement()" class="w-full md:w-auto bg-blue-500 hover:bg-blue-600 text-white py-2 px-6 rounded-lg">Kelola Guru</button>
+                <button onclick="showSiswaManagement()" class="w-full md:w-auto bg-green-500 hover:bg-green-600 text-white py-2 px-6 rounded-lg ml-0 md:ml-4">Kelola Siswa</button>
+                <button onclick="showKelompokManagement()" class="w-full md:w-auto bg-purple-500 hover:bg-purple-600 text-white py-2 px-6 rounded-lg ml-0 md:ml-4">Kelola Kelompok</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Guru Dashboard -->
+    <div id="guruDashboard" class="hidden container mx-auto px-6 py-8">
+        <div class="bg-white rounded-xl card-shadow p-6 mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Guru</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <button onclick="showInputSiswa()" class="bg-blue-500 hover:bg-blue-600 text-white p-4 rounded-lg text-center">
+                    <div class="text-2xl mb-2">👥</div>
+                    <div class="font-semibold">Input Data Siswa</div>
+                </button>
+                <button onclick="showBuatKelompok()" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-lg text-center">
+                    <div class="text-2xl mb-2">📚</div>
+                    <div class="font-semibold">Buat Kelompok Tahfidz</div>
+                </button>
+                <button onclick="showInputCapaian()" class="bg-purple-500 hover:bg-purple-600 text-white p-4 rounded-lg text-center">
+                    <div class="text-2xl mb-2">📝</div>
+                    <div class="font-semibold">Input Capaian</div>
+                </button>
+                <button onclick="showLaporan()" class="bg-orange-500 hover:bg-orange-600 text-white p-4 rounded-lg text-center">
+                    <div class="text-2xl mb-2">📊</div>
+                    <div class="font-semibold">Laporan</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Input Siswa Form -->
+        <div id="inputSiswaForm" class="hidden bg-white rounded-xl card-shadow p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Input Data Siswa</h3>
+            <div class="mb-4">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Import dari Excel/Spreadsheet</label>
+                <div class="flex flex-col md:flex-row gap-2 mb-2">
+                    <button onclick="downloadTemplate()" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg">📥 Download Template</button>
+                    <button onclick="downloadSampleData()" class="bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg">📋 Download Contoh Data</button>
+                </div>
+                <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" class="w-full px-3 py-2 border border-gray-300 rounded-lg mb-2">
+                <button onclick="importExcel()" class="bg-blue-500 hover:bg-blue-600 text-white py-2 px-4 rounded-lg">📤 Import Data</button>
+                <div id="importStatus" class="mt-2 text-sm"></div>
+            </div>
+            <div class="border-t pt-4">
+                <h4 class="font-semibold mb-2">Atau Input Manual:</h4>
+                <form onsubmit="addSiswa(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="siswaName" placeholder="Nama Siswa" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                        <input type="text" id="siswaKelas" placeholder="Kelas" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                    </div>
+                    <button type="submit" class="mt-4 bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg">Tambah Siswa</button>
+                </form>
+            </div>
+            <div id="siswaList" class="mt-6"></div>
+        </div>
+
+        <!-- Buat Kelompok Form -->
+        <div id="buatKelompokForm" class="hidden bg-white rounded-xl card-shadow p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Buat Kelompok Tahfidz</h3>
+            <form onsubmit="buatKelompok(event)">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <input type="text" id="namaKelompok" placeholder="Nama Kelompok" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                    <input type="text" id="pengajarKelompok" placeholder="Nama Pengajar" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Pilih Kelas:</label>
+                    <select id="kelasKelompok" class="w-full px-3 py-2 border border-gray-300 rounded-lg mb-3" onchange="loadSiswaByKelas()">
+                        <option value="">Pilih Kelas</option>
+                        <option value="1A">1A</option><option value="1B">1B</option><option value="1C">1C</option><option value="1D">1D</option>
+                        <option value="2A">2A</option><option value="2B">2B</option><option value="2C">2C</option><option value="2D">2D</option>
+                        <option value="3A">3A</option><option value="3B">3B</option><option value="3C">3C</option><option value="3D">3D</option>
+                        <option value="4A">4A</option><option value="4B">4B</option><option value="4C">4C</option><option value="4D">4D</option>
+                        <option value="5A">5A</option><option value="5B">5B</option><option value="5C">5C</option><option value="5D">5D</option>
+                        <option value="6A">6A</option><option value="6B">6B</option><option value="6C">6C</option><option value="6D">6D</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-bold mb-2">Pilih Anggota Kelompok:</label>
+                    <div id="siswaCheckboxes" class="max-h-40 overflow-y-auto border border-gray-300 rounded-lg p-3 bg-gray-50">
+                        <p class="text-gray-500 text-center py-4">Pilih kelas terlebih dahulu</p>
+                    </div>
+                </div>
+                <button type="submit" class="bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-lg">Buat Kelompok</button>
+            </form>
+            <div id="kelompokList" class="mt-6"></div>
+        </div>
+
+        <!-- Input Capaian Form -->
+        <div id="inputCapaianForm" class="hidden bg-white rounded-xl card-shadow p-6 mb-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Input Capaian Tahfidz</h3>
+            <form onsubmit="inputCapaian(event)">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <input type="date" id="tanggalCapaian" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                    <select id="kelompokCapaian" class="px-3 py-2 border border-gray-300 rounded-lg" required onchange="loadSiswaByKelompok()">
+                        <option value="">Pilih Kelompok Tahfidz</option>
+                    </select>
+                    <select id="siswaCapaian" class="px-3 py-2 border border-gray-300 rounded-lg" required disabled>
+                        <option value="">Pilih Siswa</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <select id="suratCapaian" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                        <option value="">Pilih Surat</option>
+                    </select>
+                    <input type="text" id="ayatCapaian" placeholder="Ayat" class="px-3 py-2 border border-gray-300 rounded-lg" required>
+                    <select id="nilaiCapaian" class="px-3 py-2 border border-gray-300 rounded-lg" required onchange="updateKeterangan()">
+                        <option value="">Pilih Nilai</option>
+                        <option value="A">A - Sangat Baik</option>
+                        <option value="B">B - Baik</option>
+                        <option value="C">C - Cukup</option>
+                        <option value="D">D - Perlu Perbaikan</option>
+                    </select>
+                </div>
+                <textarea id="keteranganCapaian" placeholder="Keterangan akan otomatis muncul setelah memilih siswa dan nilai" class="w-full px-3 py-2 border border-gray-300 rounded-lg mb-4" rows="3"></textarea>
+                <button type="submit" class="bg-purple-500 hover:bg-purple-600 text-white py-2 px-4 rounded-lg">Simpan Capaian</button>
+            </form>
+            <div
